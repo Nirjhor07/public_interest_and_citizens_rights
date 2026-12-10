@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Public Interest & Citizen’s Rights
 
-## Getting Started
+নাগরিক অধিকার ও জনস্বার্থ বিষয়ে সচেতনতামূলক একটি static, lightweight এবং responsive Next.js ওয়েবসাইট।
 
-First, run the development server:
+## ১. Project Install ও Run করার নিয়ম
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ব্রাউজারে `http://localhost:3000` ওপেন করুন।
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ২. Logo এবং Image পরিবর্তনের নিয়ম
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Logo:** `public/Logo.png` ফাইলে লোগো রাখা আছে। লোগো পরিবর্তন করতে চাইলে `public/Logo.png` ফাইলটি প্রতিস্থাপন করুন (অথবা `src/data/siteData.js`-এ `logoPath` আপডেট করুন)। লোগো ফাইল না থাকলে ওয়েবসাইটের নাম text হিসেবে দেখাবে।
+- **Website Photos:** `public/images/` ফোল্ডারে ওয়েবসাইটের ছবি রাখা হয়েছে। হোমপেজের hero image `dhaka-community.jpg` এবং সংবিধান-সংক্রান্ত পরিচিতি `justice.jpg`; ছবি বদলালে `src/app/page.js`-এ সংশ্লিষ্ট path ও alt text-ও আপডেট করুন। নাগরিক অধিকার কার্ডে স্থানীয় SVG icon ব্যবহার করা হয়।
 
-## Learn More
+## ৩. Text, Facebook Link ও Address পরিবর্তনের নিয়ম
 
-To learn more about Next.js, take a look at the following resources:
+সব মূল তথ্য, ঠিকানা, Facebook লিংক এবং নাগরিক অধিকারের তালিকা `src/data/siteData.js` ফাইলে রাখা হয়েছে:
+- `SITE_INFO.facebookUrl`: Facebook পেজের লিংক
+- `SITE_INFO.phone`, `SITE_INFO.email`, `SITE_INFO.whatsappUrl`: ফোন, ইমেইল ও WhatsApp যোগাযোগের তথ্য
+- `SITE_INFO.address`: বাংলা ও ইংরেজি ঠিকানা
+- `SITE_INFO.constitutionUrl`: বাংলাদেশ সংবিধানের মৌলিক অধিকার লিংক
+- `RIGHTS_LIST`: মৌলিক অধিকারের কার্ডগুলোর শিরোনাম, বিবরণ ও অনুচ্ছেদ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ৪. Static Build ও Deployment-এর নিয়ম
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`next.config.mjs`-এ `output: "export"` সক্রিয় করা আছে। Static ফাইল তৈরি করতে:
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+এতে `out/` ফোল্ডারে সম্পূর্ণ static HTML/CSS/JS তৈরি হবে, যা Vercel, Netlify, Cloudflare Pages বা যেকোনো static hosting-এ deploy করা যাবে।
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ৫. ব্যবহৃত Image-এর Source ও Licence
+
+- `public/Logo.png`: প্রজেক্টের নিজস্ব লোগো।
+- `public/images/dhaka-community.jpg`: Refat Ul Islam, [Unsplash photo](https://unsplash.com/photos/a-group-of-people-standing-on-a-bridge-fu5DeEnDm1s).
+- `public/images/justice.jpg`: Wesley Tingey, [Unsplash photo](https://unsplash.com/photos/a-wooden-judges-hammer-on-top-of-a-table-RnfF8SXkzRw).
+- ছবি দুটো Unsplash License-এর অধীনে ব্যবহৃত; ওই লাইসেন্সে attribution বাধ্যতামূলক নয়। এই প্রকল্পে আলোকচিত্রীর নাম ও উৎস লিংক দেওয়া হয়েছে। অধিকার কার্ডের SVG icon-গুলো প্রকল্পের নিজস্ব।

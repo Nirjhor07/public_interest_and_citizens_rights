@@ -1,0 +1,221 @@
+PRD: Public Interest & Citizen’s Rights
+1. Project overview
+Public Interest & Citizen’s Rights একটি নাগরিক অধিকারবিষয়ক সচেতনতামূলক ওয়েবসাইট। এখানে বাংলাদেশে নাগরিকদের কিছু মৌলিক অধিকার সহজ ভাষায় তুলে ধরা হবে।
+
+ওয়েবসাইটটি হবে static, lightweight এবং responsive। নিয়মিত আপডেট, আলোচনা ও প্রশ্নের জন্য ব্যবহারকারীদের Facebook পেজে নিয়ে যাওয়া হবে।
+
+2. Project goals
+নাগরিক অধিকার সম্পর্কে সহজ ও প্রাথমিক ধারণা দেওয়া।
+ব্যবহারকারীকে প্রশ্ন করা বা বিষয় নিয়ে আলোচনার জন্য Facebook পেজে যাওয়ার সুযোগ দেওয়া।
+Contact Us পেজে প্রতিষ্ঠানের ঠিকানা ও যোগাযোগের মাধ্যম দেখানো।
+কম route এবং সহজ navigation রাখা।
+3. Technology
+Framework: Next.js, App Router
+Language: TypeScript
+Styling: Tailwind CSS অথবা পরিষ্কার ও maintainable CSS
+Rendering: Static export
+Backend/database: প্রয়োজন নেই
+Deployment: যেকোনো static hosting, যেমন Vercel, Netlify বা Cloudflare Pages
+next.config-এ static export সক্রিয় করতে হবে:
+
+const nextConfig = {
+  output: "export",
+};
+
+export default nextConfig;
+Static export-এর সঙ্গে সামঞ্জস্যপূর্ণ ফিচার ব্যবহার করতে হবে। Server-side API route, database বা server action ব্যবহার করা যাবে না।
+
+4. Website structure
+মাত্র দুটি route থাকবে:
+
+Route	উদ্দেশ্য
+/	Homepage এবং নাগরিক অধিকার সম্পর্কে তথ্য
+/contact	ঠিকানা ও যোগাযোগের মাধ্যম
+Facebook-এ প্রকাশিত আপডেটের জন্য আলাদা blog, news বা updates page প্রয়োজন নেই।
+
+5. Design direction
+Overall style
+সাদা background।
+পরিষ্কার, মার্জিত ও বিশ্বাসযোগ্য চেহারা।
+অতিরিক্ত রং, animation বা visual clutter ব্যবহার করা যাবে না।
+মানবাধিকার ও জনস্বার্থের সঙ্গে মানানসই restrained design।
+মোবাইল, ট্যাবলেট ও ডেস্কটপে সুন্দরভাবে কাজ করতে হবে।
+Suggested color palette
+ব্যবহার	রং
+Background	White #FFFFFF
+Main text	Deep charcoal #202A28
+Primary accent	Deep green #174A3A
+Secondary background	Soft gray #F6F7F5
+Borders	Light gray #E2E6E2
+প্রয়োজনে ডিজাইনার contrast ঠিক রেখে রং সামান্য পরিবর্তন করতে পারবে।
+
+Typography
+মূল কনটেন্ট বাংলায় থাকবে।
+Page name ইংরেজিতে রাখা যাবে।
+বাংলা পড়তে সুবিধাজনক একটি font বা system font ব্যবহার করতে হবে।
+Font, spacing ও contrast যেন মোবাইলেও পরিষ্কার থাকে।
+6. Header ও navigation
+Header-এ থাকবে:
+
+পেজের logo
+Public Interest & Citizen’s Rights নাম
+Navigation:
+হোম
+নাগরিক অধিকার — homepage-এর rights section-এ নিয়ে যাবে
+যোগাযোগ
+একটি ছোট Facebook পেজ button
+Logo requirement
+Logo public folder-এ রাখা হবে। উদাহরণ:
+
+public/logo.png
+Logo file না থাকলে broken image না দেখিয়ে website-এর নাম text হিসেবে দেখাতে হবে। Project README-তে logo কোথায় রাখতে হবে তা উল্লেখ করতে হবে।
+
+Facebook link:
+
+https://www.facebook.com/share/1EH9nNYYpS/
+7. Homepage requirements
+7.1 Hero section
+Hero section-এ একটি সংক্ষিপ্ত পরিচিতি ও দুটি action থাকবে।
+
+Suggested copy:
+
+নিজের অধিকার জানুন, সচেতন হোন
+নাগরিক অধিকার সম্পর্কে জানুন, প্রশ্ন করুন এবং জনস্বার্থের বিষয়ে আলোচনায় যুক্ত হোন।
+
+Buttons:
+
+অধিকারগুলো দেখুন — একই পেজের rights section-এ স্ক্রল করবে।
+Facebook পেজে যান — দেওয়া Facebook link খুলবে।
+7.2 About section
+সংক্ষিপ্ত পরিচিতি:
+
+Public Interest & Citizen’s Rights নাগরিক অধিকার ও জনস্বার্থ বিষয়ে সচেতনতা বৃদ্ধির একটি উদ্যোগ। আমাদের Facebook পেজে এসব বিষয় নিয়ে আলোচনা ও আপডেট পাওয়া যাবে।
+
+এখানে সংস্থার ইতিহাস, কার্যক্রম, অর্জন বা সেবার বিষয়ে কোনো অযাচাইকৃত তথ্য যোগ করা যাবে না।
+
+7.3 Basic citizen rights section
+সহজ বাংলায় কিছু মৌলিক অধিকার card বা অন্য পরিষ্কার layout-এ দেখাতে হবে। প্রতিটি card-এ থাকবে:
+
+অধিকারের নাম
+এক বা দুই লাইনের সহজ ব্যাখ্যা
+সংশ্লিষ্ট সংবিধানের অনুচ্ছেদ
+প্রাসঙ্গিক image বা illustration
+প্রাথমিক কনটেন্ট:
+
+আইনের দৃষ্টিতে সমতা
+সকল নাগরিক আইনের দৃষ্টিতে সমান এবং আইনের সমান সুরক্ষা পাওয়ার অধিকারী।
+সংবিধানের অনুচ্ছেদ ২৭
+বৈষম্য থেকে সুরক্ষা
+ধর্ম, গোষ্ঠী, বর্ণ, নারী-পুরুষভেদ বা জন্মস্থানের কারণে রাষ্ট্র কোনো নাগরিকের প্রতি বৈষম্য করবে না।
+অনুচ্ছেদ ২৮
+জীবন ও ব্যক্তিস্বাধীনতার সুরক্ষা
+আইন অনুযায়ী ছাড়া কাউকে জীবন বা ব্যক্তিস্বাধীনতা থেকে বঞ্চিত করা যাবে না।
+অনুচ্ছেদ ৩২
+গ্রেপ্তারের ক্ষেত্রে সুরক্ষা
+গ্রেপ্তারের কারণ জানানো এবং নিজের পছন্দের আইনজীবীর সঙ্গে পরামর্শের অধিকারসহ সংবিধানে নির্দিষ্ট সুরক্ষা রয়েছে।
+অনুচ্ছেদ ৩৩
+চিন্তা ও মতপ্রকাশের স্বাধীনতা
+চিন্তা ও বিবেকের স্বাধীনতা এবং আইনসঙ্গত যুক্তিসংগত বিধিনিষেধ সাপেক্ষে মতপ্রকাশের অধিকার রয়েছে।
+অনুচ্ছেদ ৩৯
+ধর্মীয় স্বাধীনতা
+আইন, জনশৃঙ্খলা ও নৈতিকতা সাপেক্ষে ধর্ম পালন ও প্রচারের অধিকার রয়েছে।
+অনুচ্ছেদ ৪১
+এই সারাংশগুলো বাংলাদেশ সুপ্রিম কোর্টের বিচার বিভাগের মৌলিক অধিকারবিষয়ক তথ্যের ভিত্তিতে লেখা। প্রকাশের আগে মূল আইন ও বাংলা ভাষা আইনজীবী দিয়ে যাচাই করতে হবে। ⁠
+
+⁠
+
+Rights section-এর নিচে একটি “সংবিধানে মৌলিক অধিকার পড়ুন” link থাকবে:
+
+https://bdlaws.minlaw.gov.bd/act-367/act-part-print-200.html
+Images and illustrations
+অধিকারগুলোর বিষয়বস্তুর সঙ্গে সামঞ্জস্যপূর্ণ, সংযত ও সম্মানজনক ছবি বা illustration ব্যবহার করতে হবে।
+Images public/images/ folder-এ রাখা যাবে।
+শুধু ব্যবহারের অনুমতি আছে এমন image ব্যবহার করতে হবে; প্রয়োজনীয় attribution README-তে রাখতে হবে।
+প্রতিটি informative image-এ উপযুক্ত alt text থাকবে।
+Logo বা image file পাওয়া না গেলে broken image দেখানো যাবে না।
+7.4 প্রশ্ন ও আলোচনার section
+Suggested heading: আপনার কোনো প্রশ্ন আছে?
+
+Suggested copy:
+
+নাগরিক অধিকার বা জনস্বার্থের কোনো বিষয় নিয়ে প্রশ্ন করতে কিংবা আলোচনা করতে আমাদের Facebook পেজে যান।
+
+Button: Facebook পেজে যান
+
+ব্যবহারকারীকে Facebook-এ পোস্ট বা মেসেজ পাঠানোর পরামর্শ দেওয়া যাবে, তবে Facebook-এর নিজস্ব settings অনুযায়ী কোন সুবিধা পাওয়া যাবে তা নির্ভর করবে। ওয়েবসাইট থেকে সরাসরি রিট পিটিশন জমা দেওয়া যায়—এমন দাবি করা যাবে না।
+
+একটি সতর্কতা থাকবে:
+
+প্রকাশ্যে পোস্ট করার আগে ব্যক্তিগত বা সংবেদনশীল তথ্য শেয়ার করা থেকে বিরত থাকুন।
+
+7.5 Legal disclaimer
+এই ওয়েবসাইটের তথ্য সাধারণ সচেতনতার জন্য; এটি ব্যক্তিগত আইনগত পরামর্শ নয়। নির্দিষ্ট বিষয়ে প্রয়োজন হলে একজন যোগ্য আইনজীবীর পরামর্শ নিন।
+
+8. Contact Us page
+Route: /contact
+
+Page content
+Heading: যোগাযোগ করুন
+
+Address:
+
+গ্রিন সিটি রেজিন্সি, ১১ তলা
+২৬–২৭ কাকরাইল, ঢাকা-১০০০
+
+Green City Regency, Level 11
+26–27 Kakrail, Dhaka-1000
+
+Contact options
+Facebook page button: Facebook-এ যোগাযোগ করুন
+Google Maps-এ ঠিকানা খোঁজার একটি link
+Homepage-এ ফিরে যাওয়ার link
+Important: কোনো phone number বা email দেওয়া হয়নি, তাই এগুলো তৈরি বা অনুমান করা যাবে না।
+
+Question submission
+এই প্রথম version-এ কোনো contact form থাকবে না, কারণ website সম্পূর্ণ static এবং প্রশ্নের জন্য Facebook পেজ ব্যবহার করা হবে। ভবিষ্যতে form প্রয়োজন হলে আলাদা form service বা backend যুক্ত করতে হবে।
+
+9. Footer
+Footer-এ থাকবে:
+
+Public Interest & Citizen’s Rights
+Home ও Contact links
+Facebook page link
+ছোট legal disclaimer অথবা disclaimer section-এর link
+Copyright text
+10. Functional ও accessibility requirements
+সব internal ও external link কাজ করতে হবে।
+External link নিরাপদভাবে নতুন tab-এ খুললে তা ব্যবহারকারীকে বোঝাতে হবে।
+Keyboard দিয়ে navigation ও buttons ব্যবহার করা যাবে।
+স্পষ্ট focus indicator থাকতে হবে।
+Heading hierarchy এবং semantic HTML ব্যবহার করতে হবে।
+পর্যাপ্ত color contrast থাকতে হবে।
+মোবাইলে কোনো horizontal overflow থাকবে না।
+পেজ দ্রুত load হতে হবে; image প্রয়োজন অনুযায়ী optimize করতে হবে।
+Basic SEO metadata: page title, description এবং Open Graph information।
+কনটেন্ট সহজে পরিবর্তনের জন্য rights data আলাদা array/file-এ রাখা যেতে পারে।
+11. Out of scope
+এই version-এ নিচের ফিচারগুলো প্রয়োজন নেই:
+
+Login বা registration
+Admin dashboard
+Database
+Blog বা news page
+Online petition filing
+Payment বা donation
+Backend-based contact form
+12. Deliverables
+Antigravity যেন সরবরাহ করে:
+
+সম্পূর্ণ Next.js project source code।
+Homepage ও Contact Us page।
+Responsive design এবং উপরে দেওয়া বাংলা content।
+public folder-এ logo ও image রাখার সুবিধা।
+Static export configuration।
+একটি README.md, যেখানে থাকবে:
+Project install ও run করার নিয়ম
+Logo এবং image পরিবর্তনের নিয়ম
+Text, Facebook link ও address পরিবর্তনের নিয়ম
+Static build ও deployment-এর নিয়ম
+ব্যবহৃত image-এর source ও licence
+Desktop ও mobile screen-এ layout এবং সব link যাচাই।
+Note to Antigravity: বাস্তব contact information বা সংস্থার কার্যক্রম সম্পর্কে কোনো তথ্য নিজে থেকে তৈরি করবে না। আইনগত তথ্য সংক্ষিপ্ত রাখবে, source link দেবে এবং legal review প্রয়োজন বলে উল্লেখ করবে।
