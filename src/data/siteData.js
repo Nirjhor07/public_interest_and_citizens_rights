@@ -7,7 +7,7 @@ export const SITE_INFO = {
   email: "cromwelllppr2@gmail.com",
   emailUrl: "mailto:cromwelllppr2@gmail.com",
   whatsappUrl: "https://wa.me/8801886335544",
-  constitutionUrl: "https://bdlaws.minlaw.gov.bd/act-367/act-part-print-200.html",
+  constitutionUrl: "https://bdlaws.minlaw.gov.bd/act-957/part-418.html",
   address: {
     bn: [
       "গ্রিন সিটি রেজিন্সি, ১১ তলা",
