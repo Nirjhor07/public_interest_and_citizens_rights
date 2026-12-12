@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { SITE_INFO } from "@/data/siteData";
 import ExternalLinkIcon from "@/components/ExternalLinkIcon";
@@ -25,18 +26,44 @@ export default function ContactPage() {
           <section className="contact-card" aria-labelledby="address-heading">
             <p className="section-kicker">ঢাকা, বাংলাদেশ</p>
             <h2 id="address-heading">ঠিকানা</h2>
+
             <address className="contact-address">
               <div>
                 {SITE_INFO.address.bn.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>
+
               <div className="address-en">
                 {SITE_INFO.address.en.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>
             </address>
+
+            {/* Phone and Email */}
+            <div className="mt-5 space-y-3 text-sm leading-7">
+              <p>
+                <strong className="font-semibold">ফোন:</strong>{" "}
+                <a
+                  href="tel:+8801886335544"
+                  className="text-inherit transition-colors hover:underline"
+                >
+                  +880 1886335544
+                </a>
+              </p>
+
+              <p>
+                <strong className="font-semibold">ইমেইল:</strong>{" "}
+                <a
+                  href="mailto:cromwelllppr2@gmail.com"
+                  className="break-all text-inherit transition-colors hover:underline"
+                >
+                  cromwelllppr2@gmail.com
+                </a>
+              </p>
+            </div>
+
             <div className="contact-buttons">
               <a
                 className="button button-primary"
@@ -47,6 +74,7 @@ export default function ContactPage() {
                 Facebook-এ যোগাযোগ করুন
                 <ExternalLinkIcon />
               </a>
+
               <a
                 className="button button-outline"
                 href={SITE_INFO.whatsappUrl}
@@ -56,6 +84,7 @@ export default function ContactPage() {
                 WhatsApp-এ যোগাযোগ করুন
                 <ExternalLinkIcon />
               </a>
+
               <a
                 className="button button-outline"
                 href={SITE_INFO.googleMapsUrl}
@@ -78,6 +107,7 @@ export default function ContactPage() {
                 করবেন না।
               </p>
             </div>
+
             <a
               className="button button-light"
               href={SITE_INFO.facebookUrl}

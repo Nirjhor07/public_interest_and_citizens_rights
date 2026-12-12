@@ -11,7 +11,7 @@ export default function Footer() {
             <p className="footer-brand-name">{SITE_INFO.name}</p>
             <p className="footer-disclaimer">
               {SITE_INFO.legalDisclaimer}{" "}
-              <Link href="https://moha.gov.bd/pages/static-pages/694032c735ce18e1c0562460">আইনগত সতর্কতা পড়ুন</Link>
+              <Link href="http://bdlaws.minlaw.gov.bd/act-details-1674.html">আইনগত সতর্কতা পড়ুন</Link>
             </p>
           </div>
 
