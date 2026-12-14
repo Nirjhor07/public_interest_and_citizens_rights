@@ -4,7 +4,7 @@ export const SITE_INFO = {
   facebookUrl: "https://www.facebook.com/share/1EH9nNYYpS/",
   phone: "+880 1886335544",
   phoneUrl: "tel:+8801886335544",
-  email: "cromwelllppr2@gmail.com",
+  email: "cromwelllppr2@gmail.com || admin@bbfcl.org",
   emailUrl: "mailto:cromwelllppr2@gmail.com",
   whatsappUrl: "https://wa.me/8801886335544",
   constitutionUrl: "https://bdlaws.minlaw.gov.bd/act-957/part-418.html",
